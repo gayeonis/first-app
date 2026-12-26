@@ -1,50 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAYEON — Photo Gallery</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAYEON · Memory Universe</title>
 <style>
-  body { background:#101010; color:#f5f0e8; font-family:Arial,sans-serif; padding:32px; }
-  h1 { font-size:clamp(35px,7vw,80px); letter-spacing:-3px; margin:45px 0 10px; }
-  p { color:#aaa; }
-  label { display:inline-block; border:1px solid #777; border-radius:30px; padding:12px 20px; cursor:pointer; }
-  input { display:none; }
-  #gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; margin-top:50px; }
-  .photo { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; transition:transform .35s, box-shadow .35s; }
-  .photo:hover { transform:scale(1.16) translateY(-12px); box-shadow:0 20px 55px #000b; position:relative; z-index:2; }
-  .spark { position:fixed; width:6px; height:6px; border-radius:50%; background:#ffe8a4; box-shadow:0 0 18px 3px #ffe8a4; pointer-events:none; z-index:10; animation:fade .7s forwards; }
-  @keyframes fade { to { opacity:0; transform:translateY(30px) scale(0); } }
+:root{color-scheme:dark;font-family:Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#060711;color:#f5f3ed;--accent:#ccbbff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 51% 42%,#1a1742 0%,#090a19 40%,#05060e 80%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px clamp(16px,4vw,52px)}
+.brand{font-size:11px;letter-spacing:.3em;font-weight:700;color:#e5dfff}.brand span{color:#a69bca;font-weight:400}
+.actions{display:flex;align-items:center;gap:9px}
+button,label{font:inherit}
+.control{display:inline-flex;align-items:center;justify-content:center;background:#16172aeb;color:#f3efff;border:1px solid #77719a88;cursor:pointer;border-radius:999px;padding:10px 16px;font-size:12px;white-space:nowrap;transition:.2s}
+.control:hover,.control:focus-visible{background:#302d55;border-color:#ccc2ff;outline:none}
+input[type=file]{display:none}
+.intro{position:relative;z-index:2;text-align:center;margin:20px auto 0;padding:0 12px;pointer-events:none}
+.eyebrow{font-size:10px;color:#b4a8d5;letter-spacing:.32em;text-transform:uppercase;margin-bottom:7px}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.075em;font-size:clamp(38px,6vw,86px);line-height:1.05;margin:0;text-shadow:0 0 36px #ad8aff40}
+h1 em{font-weight:400;color:#d3c4ff}
+.intro p{margin:12px 0 0;color:#a8a7bb;font-size:13px;line-height:1.6}
+#stage{width:min(100%,1500px);height:clamp(440px,67svh,850px);position:relative;margin:0 auto;isolation:isolate}
+#stage:before{content:"";position:absolute;inset:13% 20%;border-radius:50%;background:radial-gradient(ellipse,#8462e318 0%,transparent 66%);filter:blur(22px);pointer-events:none}
+.orbit{position:absolute;left:50%;top:50%;width:70%;height:72%;transform:translate(-50%,-50%) rotate(-12deg);border:1px solid #b7a4ff0c;border-radius:50%;pointer-events:none}
+.orbit+ .orbit{width:83%;height:80%;transform:translate(-50%,-50%) rotate(18deg)}
+.card{--mx:0px;--my:0px;position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);border:1px solid #e6d9ff55;background:#20213a;border-radius:7px;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 12px 36px #05050fbc,0 0 12px #aa8aff22;transform:translate(calc(-50% + var(--x) + var(--mx)),calc(-50% + var(--y) + var(--my))) rotate(var(--r)) scale(var(--s));z-index:var(--z);transition:transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;animation:burst .95s cubic-bezier(.16,1,.28,1) backwards;animation-delay:var(--delay);outline:none}
+.card:hover,.card:focus-visible{z-index:100;transform:translate(calc(-50% + var(--x) + var(--mx)),calc(-50% + var(--y) + var(--my))) rotate(0deg) scale(1.28);border-color:#f6ebff;box-shadow:0 20px 70px #000c,0 0 30px #b593ff73}
+.card img{width:100%;height:100%;display:block;object-fit:cover}
+.card .sample{width:100%;height:100%;display:block;background:var(--bg);position:relative}
+.sample:after{content:"";position:absolute;width:58%;height:64%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,#fff1 28%,transparent 72%);top:12%;left:17%;mix-blend-mode:screen}
+.number{position:absolute;bottom:6px;right:7px;font-size:8px;letter-spacing:.15em;color:#fff9;text-shadow:0 1px 5px black;pointer-events:none}
+@keyframes burst{from{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.08);filter:brightness(3)}to{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(var(--s));filter:brightness(1)}}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px clamp(16px,4vw,52px) 22px;font-size:11px;color:#a4a0bb}
+footer span:last-child{text-align:right}
+#lightbox{position:fixed;inset:0;background:#03030bf2;backdrop-filter:blur(12px);z-index:500;display:none;align-items:center;justify-content:center;padding:44px 18px}
+#lightbox.open{display:flex;animation:appear .22s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+#big{max-width:94vw;max-height:86svh;width:auto;height:auto;object-fit:contain;border:1px solid #ffffff30;border-radius:6px;box-shadow:0 16px 70px #000}
+#bigSample{width:min(70vw,520px);height:min(70svh,500px);border-radius:6px;box-shadow:0 20px 70px #000}
+#close{position:absolute;right:20px;top:18px;z-index:501}
+#caption{position:absolute;bottom:12px;color:#bcb8d0;font-size:11px;max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){header{padding:14px 12px}.brand{font-size:9px;letter-spacing:.12em}.control{font-size:10px;padding:9px 12px}.intro{margin-top:12px}.intro p{font-size:11px}#stage{height:65svh;min-height:390px}footer{font-size:9px;padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.card{animation:none;transition:none}}
 </style>
 </head>
 <body>
-<h1>GAYEON.</h1>
-<p>A collection of my moments.</p>
-<label>+ 사진 선택하기 <input id="files" type="file" accept="image/*" multiple></label>
-<div id="gallery"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><div class="brand">GAYEON <span>／ MEMORY LAB</span></div><div class="actions"><button id="replay" class="control">↻ 빅뱅</button><label class="control" tabindex="0" id="pick">＋ 사진 선택<input id="files" type="file" accept="image/*" multiple></label></div></header>
+<section class="intro"><div class="eyebrow">An archive of little moments</div><h1>Memory <em>Universe.</em></h1><p>흩어진 기억들이 하나의 우주를 이룬다.</p></section>
+<main id="stage" aria-label="기억의 우주"><div class="orbit"></div><div class="orbit"></div></main>
+<footer><span id="count">DEMO CONSTELLATION</span><span>마우스를 올려 가까이 · 클릭해서 크게 보기<br>선택한 사진은 내 기기에서만 표시돼요.</span></footer>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="control" id="close">✕ 닫기</button><img id="big" alt=""><div id="bigSample" hidden></div><div id="caption"></div></div>
 <script>
-  const files = document.querySelector("#files");
-  const gallery = document.querySelector("#gallery");
-  files.addEventListener("change", () => {
-    for (const file of files.files) {
-      const img = document.createElement("img");
-      img.src = URL.createObjectURL(file);
-      img.className = "photo";
-      img.alt = "Gallery photo";
-      gallery.appendChild(img);
-    }
-  });
-  let last = 0;
-  document.addEventListener("mousemove", e => {
-    if (Date.now() - last < 35) return;
-    last = Date.now();
-    const spark = document.createElement("span");
-    spark.className = "spark";
-    spark.style.left = e.clientX + "px";
-    spark.style.top = e.clientY + "px";
-    document.body.appendChild(spark);
-    setTimeout(() => spark.remove(), 700);
-  });
+const stage=document.getElementById("stage"), files=document.getElementById("files"), count=document.getElementById("count"), box=document.getElementById("lightbox"), big=document.getElementById("big"), bigSample=document.getElementById("bigSample"), closeBtn=document.getElementById("close"), caption=document.getElementById("caption");
+const colors=["radial-gradient(circle at 35% 45%,#f5bd9d,#b05285 32%,#2b1749 75%)","linear-gradient(130deg,#b3b8d4,#364a73 55%,#131e33)","radial-gradient(circle at 60% 55%,#d4d7f8,#536b9b 35%,#1c1345 73%)","linear-gradient(155deg,#171b46,#63518e 40%,#dfaa99)","radial-gradient(circle at 20% 23%,#f3dbb7,#b47891 42%,#30234f 80%)","linear-gradient(145deg,#152237,#4a7c87,#b7d0c6)","radial-gradient(circle at 48% 40%,#dcd0f4,#7758b6 28%,#1c1535 65%)","linear-gradient(35deg,#0c1536,#343661,#bfc2e4)","radial-gradient(circle at 59% 46%,#f6daab,#bb756c 28%,#41224d 70%)","linear-gradient(135deg,#1a2346,#7e72a9,#e3c4cc)"];
+let photos=colors.map((bg,i)=>({bg,name:"DEMO "+String(i+1).padStart(2,"0")})), demo=true, cards=[], lastFocused=null;
+function place(){
+ const n=cards.length,W=stage.clientWidth,H=stage.clientHeight;
+ const small=W<600, base=Math.min(small?115:185, Math.max(small?68:95, Math.sqrt(W*H/Math.max(n,7))*.62));
+ for(let i=0;i<n;i++){
+  let a=i*2.399963+0.68, rad=Math.sqrt((i+.7)/n), depth=.72+((i*13)%17)/17*.28, w=base*(.84+((i*7)%11)/32), h=w*(i%3===0?.76:1.15);
+  const rx=Math.max(10,W/2-w*.78-12),ry=Math.max(10,H/2-h*.78-12);
+  const c=cards[i];c.style.setProperty("--x",Math.cos(a)*rx*rad+"px");c.style.setProperty("--y",Math.sin(a)*ry*rad+"px");
+  c.style.setProperty("--w",w+"px");c.style.setProperty("--h",h+"px");
+  c.style.setProperty("--r",((i*23)%21-10)+"deg");c.style.setProperty("--s",depth);
+  c.style.setProperty("--z",Math.round(depth*65));c.style.setProperty("--delay",Math.min(i*38,450)+"ms");c.dataset.depth=depth;
+ }
+}
+function render(){
+ stage.querySelectorAll(".card").forEach(c=>c.remove());cards=[];
+ photos.forEach((p,i)=>{
+  const c=document.createElement("button");c.type="button";c.className="card";c.setAttribute("aria-label",p.name+" 크게 보기");
+  if(p.url){const img=document.createElement("img");img.src=p.url;img.alt=p.name;c.append(img)}
+  else{const sample=document.createElement("span");sample.className="sample";sample.style.setProperty("--bg",p.bg);c.append(sample)}
+  const num=document.createElement("span");num.className="number";num.textContent=String(i+1).padStart(2,"0");c.append(num);
+  c.addEventListener("click",()=>openPhoto(p,c));stage.append(c);cards.push(c);
+ });place();
+ count.textContent=demo?"DEMO CONSTELLATION · 실제 사진을 선택해 보세요":photos.length+"개의 기억 · MY UNIVERSE";
+}
+function openPhoto(p,c){
+ lastFocused=c;box.classList.add("open");
+ if(p.url){big.hidden=false;big.style.display="block";big.src=p.url;big.alt=p.name;bigSample.hidden=true;bigSample.style.display="none"}
+ else{big.hidden=true;big.style.display="none";bigSample.hidden=false;bigSample.style.display="block";bigSample.style.background=p.bg}
+ caption.textContent=p.name;closeBtn.focus();
+}
+function closePhoto(){box.classList.remove("open");big.removeAttribute("src");if(lastFocused)lastFocused.focus()}
+closeBtn.addEventListener("click",closePhoto);box.addEventListener("click",e=>{if(e.target===box)closePhoto()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("open"))closePhoto()});
+document.getElementById("replay").addEventListener("click",render);
+document.getElementById("pick").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();files.click()}});
+files.addEventListener("change",()=>{
+ const list=Array.from(files.files).filter(f=>f.type.startsWith("image/"));if(!list.length)return;
+ photos.forEach(p=>{if(p.url)URL.revokeObjectURL(p.url)});photos=list.map(f=>({url:URL.createObjectURL(f),name:f.name}));demo=false;render();files.value="";
+});
+window.addEventListener("resize",place);
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d"), reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,stars=[],sparks=[],mx=0,my=0,last=0;
+function resize(){
+ W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ stars=Array.from({length:Math.min(420,Math.round(W*H/3000))},()=>({x:Math.random()*W,y:Math.random()*H,r:.35+Math.random()*1.3,a:.18+Math.random()*.7,z:.4+Math.random()*1.2}));
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ for(const st of stars){const x=(st.x+mx*13*st.z+W)%W,y=(st.y+my*13*st.z+H)%H;ctx.beginPath();ctx.arc(x,y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(220,215,255,"+st.a+")";ctx.fill()}
+ for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.a-=.035;p.x+=p.vx;p.y+=p.vy;if(p.a<=0){sparks.splice(i,1);continue}ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.a,0,Math.PI*2);ctx.fillStyle="rgba(231,203,255,"+p.a+")";ctx.fill()}
+ if(!reduced)requestAnimationFrame(draw);
+}
+window.addEventListener("resize",()=>{resize();if(reduced)draw()});
+document.addEventListener("pointermove",e=>{
+ if(reduced||e.pointerType==="touch")return;
+ mx=(e.clientX/W-.5)*2;my=(e.clientY/H-.5)*2;
+ cards.forEach(c=>{const move=(1.25-Number(c.dataset.depth))*31;c.style.setProperty("--mx",(-mx*move)+"px");c.style.setProperty("--my",(-my*move)+"px")});
+ if(Date.now()-last>25&&sparks.length<90){last=Date.now();for(let i=0;i<3;i++)sparks.push({x:e.clientX,y:e.clientY,r:1.4+Math.random()*2,a:.85,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2})}
+});
+resize();draw();render();
 </script>
 </body>
 </html>
