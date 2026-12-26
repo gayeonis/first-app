@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAYEON — Photo Gallery</title>
+<style>
+  body { background:#101010; color:#f5f0e8; font-family:Arial,sans-serif; padding:32px; }
+  h1 { font-size:clamp(35px,7vw,80px); letter-spacing:-3px; margin:45px 0 10px; }
+  p { color:#aaa; }
+  label { display:inline-block; border:1px solid #777; border-radius:30px; padding:12px 20px; cursor:pointer; }
+  input { display:none; }
+  #gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; margin-top:50px; }
+  .photo { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; transition:transform .35s, box-shadow .35s; }
+  .photo:hover { transform:scale(1.16) translateY(-12px); box-shadow:0 20px 55px #000b; position:relative; z-index:2; }
+  .spark { position:fixed; width:6px; height:6px; border-radius:50%; background:#ffe8a4; box-shadow:0 0 18px 3px #ffe8a4; pointer-events:none; z-index:10; animation:fade .7s forwards; }
+  @keyframes fade { to { opacity:0; transform:translateY(30px) scale(0); } }
+</style>
+</head>
+<body>
+<h1>GAYEON.</h1>
+<p>A collection of my moments.</p>
+<label>+ 사진 선택하기 <input id="files" type="file" accept="image/*" multiple></label>
+<div id="gallery"></div>
+<script>
+  const files = document.querySelector("#files");
+  const gallery = document.querySelector("#gallery");
+  files.addEventListener("change", () => {
+    for (const file of files.files) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.className = "photo";
+      img.alt = "Gallery photo";
+      gallery.appendChild(img);
+    }
+  });
+  let last = 0;
+  document.addEventListener("mousemove", e => {
+    if (Date.now() - last < 35) return;
+    last = Date.now();
+    const spark = document.createElement("span");
+    spark.className = "spark";
+    spark.style.left = e.clientX + "px";
+    spark.style.top = e.clientY + "px";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 700);
+  });
+</script>
+</body>
+</html>
