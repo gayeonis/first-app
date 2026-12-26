@@ -28,7 +28,7 @@ body.world{background:#080e19;color:#e9e8df;--paper:#161e2b;--ink:#e9e8df;--mute
 .ribbon{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px clamp(14px,3vw,36px);pointer-events:none;background:linear-gradient(to bottom,#eae7dff7,#eae7dfb0 55%,transparent)}
 .world .ribbon{background:linear-gradient(to bottom,#080e19fc,#080e19b0 55%,transparent)}
 .brand{pointer-events:auto;display:flex;align-items:baseline;gap:12px;color:var(--ink)}.brand b{font-family:Georgia,serif;font-size:clamp(20px,3vw,32px);font-weight:400;letter-spacing:-.07em}.brand small{font-size:8px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
-.tools{display:flex;gap:8px;align-items:center;pointer-events:auto}
+.tools{display:flex;gap:8px;align-items:center;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
 .btn{border:1px solid var(--border);background:var(--paper);border-radius:99px;padding:10px 14px;font-size:11px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s;cursor:pointer}
 .btn:hover{background:var(--ink);color:var(--paper)}.btn.selected{background:var(--ink);color:var(--paper)}
 .hidden{display:none!important}#files{display:none}
@@ -54,7 +54,7 @@ body.world{background:#080e19;color:#e9e8df;--paper:#161e2b;--ink:#e9e8df;--mute
 </head>
 <body>
 <div id="stage" aria-label="사진 탐색 공간" tabindex="0"><div id="field"></div></div>
-<header class="ribbon"><div class="brand"><b>Memory Atlas.</b><small>BY GAYEON</small></div><div class="tools"><button class="btn selected" id="atlas" aria-pressed="true">01 / ATLAS</button><button class="btn" id="world" aria-pressed="false">02 / 3D JOURNAL</button><label id="pick" class="btn" tabindex="0">＋ 사진 선택<input id="files" type="file" multiple accept="image/*"></label></div></header>
+<header class="ribbon"><div class="brand"><b>Memory Atlas.</b><small>BY GAYEON</small></div><div class="tools"><button class="btn selected" id="atlas" aria-pressed="true">01 / ATLAS</button><button class="btn" id="world" aria-pressed="false">02 / 3D JOURNAL</button><a class="btn" style="text-decoration:none;color:inherit" href="./objects.html">03 / OBJECT LAB ↗</a><label id="pick" class="btn" tabindex="0">＋ 사진 선택<input id="files" type="file" multiple accept="image/*"></label></div></header>
 <div class="bottom"><div class="note"><b id="status">DEMO COLLECTION</b>드래그해서 탐험 · 클릭해서 자세히 보기<br>선택한 사진은 내 기기에서만 표시돼요.</div><div class="zoom"><button class="btn" id="reset" aria-label="가운데로 돌아가기">◎</button><button class="btn" id="minus" aria-label="축소">−</button><span id="percent">100%</span><button class="btn" id="plus" aria-label="확대">+</button></div></div>
 <div id="intro"><div><small>AN ARCHIVE OF LITTLE MOMENTS</small><h1>Memory<br>Atlas.</h1><p>기억은 사방으로 이어진다.</p></div></div>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><div class="viewerTop"><span id="viewerTitle">MEMORY</span><button class="btn" id="close">✕ 닫기</button></div><button class="btn nav prev" id="prev" aria-label="이전 사진">←</button><img id="full" alt=""><div id="fullArt" class="hidden"></div><button class="btn nav next" id="next" aria-label="다음 사진">→</button><div id="viewerNote">ESC · 닫기</div></div>
