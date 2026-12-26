@@ -79,7 +79,7 @@ const specs=[
  {make:pencil,name:"Sketch",ko:"연필",story:"생각을 첫 선으로 바꾸는 도구.",pos:[0,9,.25],scale:1.2,yaw:.3,tilt:.22},
  {make:teapot,name:"Tea",ko:"찻주전자",story:"일상 속 여유와 차분함을 담는 사물.",pos:[3,-9,.1],scale:1.1,yaw:-.2,tilt:.2}
 ];
-const items=[],storageKey="gayeon.object-studio.layout.v1",history=[];
+const items=[],storageKey="gayeon.object-studio.layout.v1"+(new URLSearchParams(location.search).has("preview")?".preview":""),history=[];
 let mouseX=0,mouseY=0,hover=-1,selected=-1,editSelected=-1,editing=false,drag=null,inside=false,panX=0,panY=0,targetX=0,targetY=0,zoom=1,zoomGoal=1,rotateX=0,rotateY=0,targetRX=0,targetRY=0,lastTime=0,lastMap=-1;
 const pointer=new T.Vector2(20,20),ray=new T.Raycaster(),clock=new T.Clock(),v=new T.Vector3(),canvas=renderer.domElement,map=$("map"),mapCtx=map.getContext("2d");canvas.id="space";
 const clamp=T.MathUtils.clamp;
@@ -94,7 +94,7 @@ function save(){try{localStorage.setItem(storageKey,JSON.stringify(snapshot()));
 function setLayout(list){items.forEach(i=>{world.remove(i.root);i.label.remove()});items.length=0;list.forEach(p=>{if(Array.isArray(p.pos)&&p.pos.length===3)spawn(p.type,p.pos,p.scale,p.txt,p.color)});editSelected=-1;selected=-1;hover=-1;refreshEditor()}
 function stash(){history.push(snapshot());if(history.length>30)history.shift();$("undo").disabled=false}
 let stored;try{stored=JSON.parse(localStorage.getItem(storageKey))}catch(e){}
-if(Array.isArray(stored)&&stored.length>0){for(const p of stored){if(Array.isArray(p.pos)&&p.pos.length===3)spawn(p.type,p.pos,p.scale,p.txt,p.color)}}else specs.forEach((s,i)=>spawn(i,s.pos,s.scale));
+if(Array.isArray(stored)){for(const p of stored){if(Array.isArray(p.pos)&&p.pos.length===3)spawn(p.type,p.pos,p.scale,p.txt,p.color)}}else specs.forEach((s,i)=>spawn(i,s.pos,s.scale));
 specs.forEach((s,i)=>{const opt=document.createElement("option");opt.value=i;opt.textContent=s.ko+" / "+s.name;$("kind").append(opt)});
 function refreshEditor(){const s=items[editSelected],ok=!!s&&!s.deleted;$("selection").textContent=ok?s.ko+" · 선택됨":"오브젝트를 선택해 봐.";$("smaller").disabled=$("bigger").disabled=$("remove").disabled=!ok;$("undo").disabled=!history.length}
 function setEdit(on){editing=on;document.body.classList.toggle("editing",on);$("editor").hidden=!on;$("editToggle").classList.toggle("active",on);$("editToggle").textContent=on?"✓ 편집 중":"✎ 편집";if(on){clearFocus();refreshEditor()}else{editSelected=-1;save();refreshEditor()}}
