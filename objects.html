@@ -9,7 +9,7 @@
 #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:12;pointer-events:none}#loading span{font-size:11px;font-weight:700;letter-spacing:.15em;text-align:center;background:#f4f1e7dd;padding:12px 18px;border-radius:99px;transition:opacity .5s}#loading span.hide{opacity:0}
 @media(max-width:600px){.header{padding:14px 12px}.brand{font-size:8px;letter-spacing:.1em}.pill{padding:9px 10px;font-size:9px}.title{top:12%;left:5%}.title h1{font-size:17vw}.title .sub{font-size:8px}.axis{display:none}.footer{padding:13px 12px}.footer .guide{font-size:9px}.footer .guide b{font-size:10px}.coordinate{font-size:8px}#focus{bottom:65px;right:4%;padding:13px 15px}#focus h2{font-size:26px}}
 </style></head><body>
-<div class="grain"></div><div class="title"><p class="meta">A VIRTUAL CABINET OF CURIOSITIES / 001</p><h1>Things<br>I <em>keep.</em></h1><p class="sub">일상 속 사물로 기억을 수집하는 공간</p></div><div class="axis">OBJECT STUDIES<br>01 — 07<br>GAYEON STUDIO / 2026</div>
+<div class="grain"></div>
 <div id="scene"></div><div class="labels" id="labels"></div><header class="header"><div class="brand">GAYEON <span>●</span> OBJECT LAB</div><nav class="actions"><a class="pill" href="./index.html">PHOTO ATLAS ↗</a><button id="reset" class="pill">↻ RESET</button></nav></header><footer class="footer"><div class="guide"><b>MOVE · DRAG · DISCOVER</b>마우스로 오브젝트를 탐색하고 드래그해 공간을 돌려봐.<br>사물을 클릭하면 가까이 볼 수 있어.</div><div class="coordinate" id="coordinates">XYZ / 0.00 · 0.00<br>DESIGNED IN MEMORY.</div></footer>
 <section id="focus" aria-live="polite"><div class="focusTop"><span id="number">OBJECT 01</span><button id="close" aria-label="닫기">×</button></div><h2 id="name"></h2><p id="story"></p></section><div id="loading"><span>ASSEMBLING OBJECTS…</span></div>
 <script type="module">
@@ -40,18 +40,30 @@ function cameraObj(){const g=new T.Group();rounded(g,2.1,1.29,.67,.1,black);roun
 function fruit(){const g=new T.Group();const a=sph(g,.70,mat(0xe9892e,.75),-.22,-.02,0);a.scale.set(1,.94,1);const b=sph(g,.45,mat(0xeaa440,.7),.59,-.27,.33);b.scale.y=.95;const leaf=sph(g,.32,green,-.05,.68,.0);leaf.scale.set(1.1,.15,.45);leaf.rotation.z=.5;const stem=cyl(g,.04,.055,.23,mat(0x5c4631),-.22,.66,.0);stem.rotation.z=-.4;const leaf2=sph(g,.21,green,.72,.13,.36);leaf2.scale.set(1,.15,.5);return g}
 function bag(){const g=new T.Group();rounded(g,1.65,1.66,.43,.12,cream,0,-.24,0);const hem=box(g,1.6,.09,.48,green,0,-1.01,0);tube(g,[[-.53,.48,.16],[-.53,1.0,.16],[0,1.30,.15],[.53,1.0,.16],[.53,.48,.16]],.065,green);tube(g,[[-.52,.48,-.18],[-.52,1.0,-.18],[0,1.28,-.18],[.52,1.0,-.18],[.52,.48,-.18]],.065,green);const design=m(new T.PlaneGeometry(1.12,.73),new T.MeshBasicMaterial({map:texture(["LITTLE","THINGS."],"#efe0c5","#e15e40")}),g,0,-.26,.27);return g}
 function spool(){const g=new T.Group();cyl(g,.47,.47,.84,red,0,-.02,0);for(let i=0;i<20;i++){const t=tor(g,.48,.021,mat(i%2?0xd94a38:0xeb714f,.72),0,-.4+i*.04,0);t.rotation.x=Math.PI/2}cyl(g,.61,.61,.095,cream,0,.45,0);cyl(g,.61,.61,.095,cream,0,-.49,0);cyl(g,.17,.17,.025,black,0,.512,0);tube(g,[[.43,-.15,.2],[.85,-.24,.65],[1.07,-.51,.86],[1.35,-.24,.43]],.026,red);return g}
+function headphones(){const g=new T.Group();m(new T.TorusGeometry(.67,.095,12,48,Math.PI),green,g,0,.03,0);rounded(g,.44,.83,.38,.14,black,-.67,-.20,0);rounded(g,.44,.83,.38,.14,black,.67,-.20,0);rounded(g,.32,.63,.12,.1,cream,-.67,-.20,.24);rounded(g,.32,.63,.12,.1,cream,.67,-.20,.24);return g}
+function perfume(){const g=new T.Group();rounded(g,.85,1.05,.53,.14,mat(0xd9b198,.26,.06),0,-.08,0);rounded(g,.48,.36,.42,.06,mat(0x777d71,.25,.65),0,.63,0);m(new T.PlaneGeometry(.59,.49),new T.MeshBasicMaterial({map:texture(["MUSE."],"#eee5d5","#de8162")}),g,0,-.08,.32);return g}
+function glasses(){const g=new T.Group(),frame=mat(0x513d32,.38),lens=mat(0x3c6264,.18,.24);for(const s of [-1,1]){const rim=tor(g,.43,.065,frame,s*.51,0,0);rim.scale.set(1.09,.78,1);const l=sph(g,.43,lens,s*.51,0,-.025);l.scale.set(1.06,.76,.18);tube(g,[[s*.94,.13,0],[s*1.18,.15,-.27],[s*1.25,-.02,-.82]],.05,frame)}tube(g,[[-.09,.08,0],[0,.16,.04],[.09,.08,0]],.04,frame);return g}
+function artbook(){const g=new T.Group();rounded(g,1.15,1.58,.24,.04,cream);rounded(g,1.23,1.64,.065,.035,green,0,0,.17);rounded(g,1.23,1.64,.065,.035,green,0,0,-.17);box(g,.12,1.62,.36,green,-.55,0,0);m(new T.PlaneGeometry(1.05,1.46),new T.MeshBasicMaterial({map:texture(["FIELD","NOTES."],"#e7d6ae","#6d8974")}),g,0,0,.245);return g}
+function sneaker(){const g=new T.Group();rounded(g,1.85,.26,.7,.1,cream,0,-.45,0);const top=sph(g,.67,white,.25,-.1,0);top.scale.set(1.05,.48,.52);const heel=sph(g,.61,green,-.48,.03,0);heel.scale.set(.56,.66,.55);const cuff=tor(g,.24,.07,black,-.5,.4,0);cuff.rotation.x=Math.PI/2;for(let i=0;i<5;i++)box(g,.055,.055,.47,cream,-.22+i*.16,.26-i*.015,.03);box(g,.63,.06,.06,red,.2,-.43,.395);return g}
+function can(){const g=new T.Group(),label=new T.MeshStandardMaterial({map:texture(["FRESH","FIZZ."],"#e7c69e","#de583d"),roughness:.42,metalness:.10});cyl(g,.46,.46,1.35,label,0,0,0);cyl(g,.45,.45,.065,silver,0,.70,0);cyl(g,.45,.45,.065,silver,0,-.70,0);const top=tor(g,.40,.027,silver,0,.74,0);top.rotation.x=Math.PI/2;const tab=tor(g,.10,.035,black,0,.75,0);tab.rotation.x=Math.PI/2;return g}
 const specs=[
- {make:laptop,name:"The notebook",ko:"작업의 시작",story:"아이디어가 처음 모습을 갖추는 곳. 작은 화면 안에 아직 만들어지지 않은 세계가 있다.",pos:[1.6,1.6,.65],scale:1.5,yaw:-.25,tilt:.12},
- {make:coffee,name:"Pause",ko:"커피 한 잔",story:"바쁜 하루를 잠시 멈추는 사물. 향과 온도도 기억의 일부다.",pos:[5.1,2.75,-.2],scale:1.0,yaw:.15,tilt:.12},
- {make:pastry,name:"Sweet moment",ko:"달콤한 순간",story:"평범한 오후를 기록하는 작은 디저트. 색과 질감으로 남기는 기억.",pos:[5.65,-.10,.75],scale:1.05,yaw:-.2,tilt:.4},
- {make:cameraObj,name:"Captured",ko:"사진의 기억",story:"지나간 순간을 붙잡아 두는 카메라. 보는 일은 새로운 작업의 시작이다.",pos:[2.6,-2.1,.6],scale:1.02,yaw:.37,tilt:.08},
- {make:fruit,name:"Fresh",ko:"시장 풍경",story:"시장에서 만난 빛깔과 냄새. 일상적인 형태에서 디자인의 단서를 찾는다.",pos:[-2.15,-2.5,-.1],scale:.95,yaw:-.3,tilt:.1},
- {make:bag,name:"Carry",ko:"패션과 일상",story:"물건을 담는 가방은 매일의 취향을 기록한다. 손에 닿는 소재와 작은 그래픽.",pos:[-4.9,-1.05,.1],scale:1.08,yaw:.35,tilt:.1},
- {make:spool,name:"Make",ko:"실과 손",story:"옷을 만들기 전의 아주 작은 재료. 한 가닥에서 새로운 형태가 시작된다.",pos:[-.75,-.45,.45],scale:.84,yaw:-.5,tilt:.32}
+ {make:laptop,name:"The notebook",ko:"작업의 시작",story:"아이디어가 처음 모습을 갖추는 곳. 작은 화면 안에 아직 만들어지지 않은 세계가 있다.",pos:[-2.55,2.05,.65],scale:1.37,yaw:-.25,tilt:.12},
+ {make:coffee,name:"Pause",ko:"커피 한 잔",story:"바쁜 하루를 잠시 멈추는 사물. 향과 온도도 기억의 일부다.",pos:[5.05,3.05,-.2],scale:1.0,yaw:.15,tilt:.12},
+ {make:pastry,name:"Sweet moment",ko:"달콤한 순간",story:"평범한 오후를 기록하는 작은 디저트. 색과 질감으로 남기는 기억.",pos:[7.55,.30,.75],scale:1.05,yaw:-.2,tilt:.4},
+ {make:cameraObj,name:"Captured",ko:"사진의 기억",story:"지나간 순간을 붙잡아 두는 카메라. 보는 일은 새로운 작업의 시작이다.",pos:[2.9,-3.45,.6],scale:1.02,yaw:.37,tilt:.08},
+ {make:fruit,name:"Fresh",ko:"시장 풍경",story:"시장에서 만난 빛깔과 냄새. 일상적인 형태에서 디자인의 단서를 찾는다.",pos:[-4.8,-3.4,-.1],scale:.95,yaw:-.3,tilt:.1},
+ {make:bag,name:"Carry",ko:"패션과 일상",story:"물건을 담는 가방은 매일의 취향을 기록한다. 손에 닿는 소재와 작은 그래픽.",pos:[-7.4,-.45,.1],scale:1.08,yaw:.35,tilt:.1},
+ {make:spool,name:"Make",ko:"실과 손",story:"옷을 만들기 전의 아주 작은 재료. 한 가닥에서 새로운 형태가 시작된다.",pos:[-.1,-.75,.45],scale:.84,yaw:-.5,tilt:.32},
+ {make:headphones,name:"Listen",ko:"헤드폰",story:"좋아하는 음악이 만든 작은 개인의 공간.",pos:[-7.0,3.05,.2],scale:.9,yaw:.15,tilt:.2},
+ {make:perfume,name:"Scent",ko:"향수",story:"기억을 가장 빠르게 불러오는 보이지 않는 감각.",pos:[1.1,3.6,.3],scale:.92,yaw:-.2,tilt:.1},
+ {make:glasses,name:"Outlook",ko:"선글라스",story:"같은 거리도 보는 방법에 따라 새로운 장면이 된다.",pos:[5.7,-2.75,.5],scale:.96,yaw:.24,tilt:.08},
+ {make:artbook,name:"Field notes",ko:"작업 노트",story:"여행 중 모아 둔 색깔, 문장, 아이디어의 조각.",pos:[-2.6,-2.55,.7],scale:.86,yaw:.3,tilt:.12},
+ {make:sneaker,name:"Steps",ko:"운동화",story:"낯선 도시를 걸으며 발견한 모든 사물의 증인.",pos:[3.35,.68,.5],scale:.95,yaw:-.3,tilt:.15},
+ {make:can,name:"Fizz",ko:"음료 패키지",story:"일상 속 패키지의 색과 타이포그래피에서 시작하는 디자인.",pos:[8.0,-3.25,.0],scale:.8,yaw:.3,tilt:.22}
 ];
 const items=specs.map((s,i)=>{const root=new T.Group(),object=s.make();root.add(object);root.userData.index=i;root.position.set(...s.pos);root.scale.setScalar(s.scale);root.rotation.y=s.yaw;root.rotation.x=s.tilt;world.add(root);const label=document.createElement("div");label.className="label";const b=document.createElement("b");b.textContent=String(i+1).padStart(2,"0");label.append(b,document.createTextNode(s.name));labelHost.append(label);return{...s,root,object,label,phase:i*1.77,base:new T.Vector3(...s.pos)}});
 const pointer=new T.Vector2(20,20),ray=new T.Raycaster(),roots=items.map(i=>i.root),clock=new T.Clock(),v=new T.Vector3();let mouseX=0,mouseY=0,drag=null,rotateX=0,rotateY=0,targetRX=0,targetRY=0,hover=-1,selected=-1,frame=0,last=0;
-function resize(){const w=innerWidth,h=innerHeight,aspect=w/h;let extent=w<700?8.5:5.5;if(aspect<1.2)extent=Math.max(extent,7.4/aspect);camera.left=-extent*aspect;camera.right=extent*aspect;camera.top=extent;camera.bottom=-extent;camera.updateProjectionMatrix();renderer.setSize(w,h);if(reduced)render(0)}
+function resize(){const w=innerWidth,h=innerHeight,aspect=w/h;let extent=w<700?9.3:6.15;if(aspect<1.2)extent=Math.max(extent,9.3/aspect);camera.left=-extent*aspect;camera.right=extent*aspect;camera.top=extent;camera.bottom=-extent;camera.updateProjectionMatrix();renderer.setSize(w,h);if(reduced)render(0)}
 window.addEventListener("resize",resize);
 function find(){ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(roots,true)[0];if(!hit)return-1;let obj=hit.object;while(obj&&obj.userData.index===undefined)obj=obj.parent;return obj?obj.userData.index:-1}
 const canvas=renderer.domElement;
@@ -63,14 +75,14 @@ function focus(i){selected=i;const s=items[i];$("number").textContent="OBJECT "+
 function clearFocus(){selected=-1;$("focus").classList.remove("open");if(reduced)render(0)}
 $("close").onclick=clearFocus;$("reset").onclick=()=>{clearFocus();targetRX=targetRY=0;if(reduced)render(0)};document.addEventListener("keydown",e=>{if(e.key==="Escape")clearFocus()});
 function render(t){const smooth=reduced?1:.065;rotateX=T.MathUtils.lerp(rotateX,targetRX+mouseY*.10,smooth);rotateY=T.MathUtils.lerp(rotateY,targetRY+mouseX*.12,smooth);world.rotation.set(rotateX,rotateY,0);
- items.forEach((it,i)=>{const obj=it.root,a=t*.48+it.phase,isSelected=i===selected,isHover=i===hover,f=reduced?0:Math.sin(a)*.19;let bx=it.base.x+(reduced?0:Math.cos(a)*.17),by=it.base.y+f,bz=it.base.z+(reduced?0:Math.sin(a*.7)*.12);
+ items.forEach((it,i)=>{const obj=it.root,a=t*.48+it.phase,isSelected=i===selected,isHover=i===hover,f=reduced?0:Math.sin(a)*.32;let bx=it.base.x+(reduced?0:Math.cos(a)*.36),by=it.base.y+f,bz=it.base.z+(reduced?0:Math.sin(a*.7)*.35);
   if(isSelected){bx=innerWidth<600?0:.1;by=.3;bz=4.5}
   const target=new T.Vector3(bx,by,bz);obj.position.lerp(target,smooth);const scale=it.scale*(isSelected?1.52:isHover?1.12:1);obj.scale.lerp(new T.Vector3(scale,scale,scale),smooth);
-  obj.rotation.y=T.MathUtils.lerp(obj.rotation.y,it.yaw+(reduced?0:Math.sin(a*.78)*.28)+(isSelected?mouseX*.65:0),smooth);obj.rotation.x=T.MathUtils.lerp(obj.rotation.x,it.tilt+(reduced?0:Math.cos(a)*.12)+(isSelected?-mouseY*.4:0),smooth);obj.rotation.z=T.MathUtils.lerp(obj.rotation.z,(reduced?0:Math.sin(a*.77)*.09),smooth);
+  obj.rotation.y=T.MathUtils.lerp(obj.rotation.y,it.yaw+(reduced?0:Math.sin(a*.78)*.40)+(isSelected?mouseX*.65:0),smooth);obj.rotation.x=T.MathUtils.lerp(obj.rotation.x,it.tilt+(reduced?0:Math.cos(a)*.12)+(isSelected?-mouseY*.4:0),smooth);obj.rotation.z=T.MathUtils.lerp(obj.rotation.z,(reduced?0:Math.sin(a*.77)*.09),smooth);
   it.root.visible=selected<0||isSelected;
  });
  renderer.render(scene,camera);
- items.forEach((it,i)=>{it.root.getWorldPosition(v);v.y-=.92*it.scale;v.project(camera);const xx=(v.x+1)*innerWidth/2,yy=(1-v.y)*innerHeight/2;it.label.style.left=xx+"px";it.label.style.top=yy+"px";it.label.style.opacity=selected>=0?"0":(hover===i?"1":".7");it.label.style.display=(Math.abs(v.x)>1.05||Math.abs(v.y)>1.05)?"none":"block"});
+ items.forEach((it,i)=>{it.root.getWorldPosition(v);v.y-=.92*it.scale;v.project(camera);const xx=(v.x+1)*innerWidth/2,yy=(1-v.y)*innerHeight/2;it.label.style.left=xx+"px";it.label.style.top=yy+"px";it.label.style.opacity=selected<0&&hover===i?"1":"0";it.label.style.display=(Math.abs(v.x)>1.05||Math.abs(v.y)>1.05)?"none":"block"});
  if(Math.floor(t*3)!==last){last=Math.floor(t*3);$("coordinates").innerHTML="XYZ / "+world.rotation.x.toFixed(2)+" · "+world.rotation.y.toFixed(2)+"<br>DESIGNED IN MEMORY."}
 }
 resize();renderer.setAnimationLoop(()=>render(reduced?0:clock.getElapsedTime()));$("loading").firstElementChild.classList.add("hide");
