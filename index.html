@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;overflow:hidden;overscroll-behavior:none;transition:background .5s,color .5s}button,label{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,label:focus-visible{outline:2px solid #cf7b42;outline-offset:3px}button:disabled{opacity:.35;cursor:default}
 body.world{background:#080e19;color:#e9e8df;--paper:#161e2b;--ink:#e9e8df;--muted:#a7adbb;--border:#ffffff35}
 #stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;perspective:1050px;background-image:radial-gradient(#2424241e 1px,transparent 1px);background-size:22px 22px}
-.world #stage{background-image:radial-gradient(#cfc3f644 1px,transparent 1px),radial-gradient(ellipse at 50% 47%,#2d345c80,transparent 62%);background-size:46px 46px,100% 100%}
+.world #stage{background-color:#080e19;background-image:radial-gradient(#cfc3f644 1px,transparent 1px),radial-gradient(ellipse at 50% 47%,#2d345c80,transparent 62%);background-size:46px 46px,100% 100%}
 #stage.dragging,#stage.dragging button{cursor:grabbing!important}
 #field{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .tile{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);background:none;border:0;padding:0;pointer-events:auto;will-change:transform;outline-offset:4px;touch-action:none;backface-visibility:hidden}
